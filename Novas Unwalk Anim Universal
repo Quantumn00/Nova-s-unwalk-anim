@@ -1,0 +1,210 @@
+-- NOVA UNWALK ANIM (Ultimate UI Edition)
+-- Glow, Logo, Sounds, Smooth Slide Animation, Better UI
+
+local player = game.Players.LocalPlayer
+local TweenService = game:GetService("TweenService")
+local UIS = game:GetService("UserInputService")
+
+--// Create GUI
+local gui = Instance.new("ScreenGui")
+gui.Name = "NovaUNWALKAnim"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+-- Easy Tween Function
+local function tween(obj, t, props)
+	TweenService:Create(obj, TweenInfo.new(t, Enum.EasingStyle.Sine, Enum.EasingDirection.Out), props):Play()
+end
+
+-- UI SOUND EFFECTS
+local ClickSound = Instance.new("Sound")
+ClickSound.SoundId = "rbxassetid://7149514323" -- soft UI click
+ClickSound.Volume = 1
+ClickSound.Parent = gui
+
+local SlideSound = Instance.new("Sound")
+SlideSound.SoundId = "rbxassetid://9118823100" -- whoosh slide sound
+SlideSound.Volume = 1
+SlideSound.Parent = gui
+
+
+----------------------------------------------------
+-- MAIN FRAME (Expanded)
+----------------------------------------------------
+
+local MainFrame = Instance.new("Frame")
+MainFrame.Size = UDim2.new(0, 260, 0, 150)
+MainFrame.Position = UDim2.new(0.05, 0, 0.3, 0)
+MainFrame.BackgroundColor3 = Color3.fromRGB(90, 0, 150)
+MainFrame.BorderSizePixel = 0
+MainFrame.Active = true
+MainFrame.Draggable = true
+MainFrame.Parent = gui
+
+-- Rounded corners
+Instance.new("UICorner", MainFrame).CornerRadius = UDim.new(0, 14)
+
+-- GLOW EFFECT
+local Glow = Instance.new("ImageLabel")
+Glow.Size = UDim2.new(1, 40, 1, 40)
+Glow.Position = UDim2.new(0, -20, 0, -20)
+Glow.BackgroundTransparency = 1
+Glow.Image = "rbxassetid://5028857084" -- nice soft glow
+Glow.ImageColor3 = Color3.fromRGB(150, 0, 255)
+Glow.ImageTransparency = 0.35
+Glow.Parent = MainFrame
+
+
+----------------------------------------------------
+-- CUSTOM NOVA LOGO (drawn with UI elements)
+----------------------------------------------------
+
+local Logo = Instance.new("Frame")
+Logo.Size = UDim2.new(0, 34, 0, 34)
+Logo.Position = UDim2.new(0, 8, 0, 8)
+Logo.BackgroundColor3 = Color3.fromRGB(140, 0, 220)
+Logo.BorderSizePixel = 0
+Logo.Parent = MainFrame
+Instance.new("UICorner", Logo).CornerRadius = UDim.new(1, 0)
+
+local LogoStar = Instance.new("TextLabel")
+LogoStar.Size = UDim2.new(1,0,1,0)
+LogoStar.BackgroundTransparency = 1
+LogoStar.Text = "✦"
+LogoStar.TextScaled = true
+LogoStar.Font = Enum.Font.GothamBold
+LogoStar.TextColor3 = Color3.fromRGB(255,255,255)
+LogoStar.Parent = Logo
+
+
+----------------------------------------------------
+-- TITLE
+----------------------------------------------------
+
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1, -50, 0, 40)
+Title.Position = UDim2.new(0, 50, 0, 5)
+Title.BackgroundTransparency = 1
+Title.Text = "Nova UNWALK Anim"
+Title.Font = Enum.Font.GothamBold
+Title.TextSize = 21
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.TextXAlignment = Enum.TextXAlignment.Left
+Title.Parent = MainFrame
+
+
+----------------------------------------------------
+-- MINIMIZE BUTTON
+----------------------------------------------------
+
+local MinimizeBtn = Instance.new("TextButton")
+MinimizeBtn.Size = UDim2.new(0, 32, 0, 32)
+MinimizeBtn.Position = UDim2.new(1, -40, 0, 6)
+MinimizeBtn.BackgroundColor3 = Color3.fromRGB(120, 0, 200)
+MinimizeBtn.Text = "-"
+MinimizeBtn.Font = Enum.Font.GothamBold
+MinimizeBtn.TextSize = 26
+MinimizeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+MinimizeBtn.Parent = MainFrame
+Instance.new("UICorner", MinimizeBtn).CornerRadius = UDim.new(0, 12)
+
+
+----------------------------------------------------
+-- DISABLE ANIM BUTTON
+----------------------------------------------------
+
+local DisableBtn = Instance.new("TextButton")
+DisableBtn.Size = UDim2.new(1, -20, 0, 52)
+DisableBtn.Position = UDim2.new(0, 10, 0, 55)
+DisableBtn.BackgroundColor3 = Color3.fromRGB(150, 40, 230)
+DisableBtn.Text = "Disable Animations"
+DisableBtn.Font = Enum.Font.GothamBold
+DisableBtn.TextSize = 20
+DisableBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+DisableBtn.Parent = MainFrame
+Instance.new("UICorner", DisableBtn).CornerRadius = UDim.new(0, 10)
+
+-- Hover animation
+DisableBtn.MouseEnter:Connect(function()
+	tween(DisableBtn, 0.15, {BackgroundColor3 = Color3.fromRGB(170, 60, 250)})
+end)
+DisableBtn.MouseLeave:Connect(function()
+	tween(DisableBtn, 0.15, {BackgroundColor3 = Color3.fromRGB(150, 40, 230)})
+end)
+
+
+----------------------------------------------------
+-- MINIMIZED UI
+----------------------------------------------------
+
+local MiniFrame = Instance.new("Frame")
+MiniFrame.Size = UDim2.new(0, 80, 0, 45)
+MiniFrame.BackgroundColor3 = Color3.fromRGB(100, 0, 170)
+MiniFrame.BorderSizePixel = 0
+MiniFrame.Active = true
+MiniFrame.Draggable = true
+MiniFrame.Visible = false
+MiniFrame.Parent = gui
+Instance.new("UICorner", MiniFrame).CornerRadius = UDim.new(0, 12)
+
+-- Mini icon logo
+local MiniText = Instance.new("TextLabel")
+MiniText.Size = UDim2.new(1,0,1,0)
+MiniText.BackgroundTransparency = 1
+MiniText.Text = "✦ Nova"
+MiniText.Font = Enum.Font.GothamBold
+MiniText.TextSize = 22
+MiniText.TextColor3 = Color3.fromRGB(255,255,255)
+MiniText.Parent = MiniFrame
+
+
+----------------------------------------------------
+-- ANIMATION DISABLER
+----------------------------------------------------
+
+local function disableAnimations()
+	local char = player.Character or player.CharacterAdded:Wait()
+	local hum = char:WaitForChild("Humanoid")
+
+	if hum:FindFirstChild("Animator") then hum.Animator:Destroy() end
+
+	for _, track in ipairs(hum:GetPlayingAnimationTracks()) do
+		track:Stop()
+	end
+end
+
+DisableBtn.MouseButton1Click:Connect(function()
+	ClickSound:Play()
+	disableAnimations()
+	DisableBtn.Text = "Disabled ✓"
+end)
+
+
+----------------------------------------------------
+-- SLIDING OPEN/CLOSE ANIMATION
+----------------------------------------------------
+
+local function slideOut()
+	SlideSound:Play()
+	tween(MainFrame, .25, {Size = UDim2.new(0, 0, 0, 150)})
+	task.wait(.25)
+	MainFrame.Visible = false
+	MiniFrame.Position = MainFrame.Position
+	MiniFrame.Visible = true
+end
+
+local function slideIn()
+	SlideSound:Play()
+	MainFrame.Visible = true
+	MainFrame.Size = UDim2.new(0, 0, 0, 150)
+	MainFrame.Position = MiniFrame.Position
+	MiniFrame.Visible = false
+	tween(MainFrame, .25, {Size = UDim2.new(0, 260, 0, 150)})
+end
+
+MinimizeBtn.MouseButton1Click:Connect(slideOut)
+MiniFrame.InputBegan:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.MouseButton1 then
+		slideIn()
+	end
+end)
